@@ -1,21 +1,49 @@
-# Electricity Bill Management System
+# ⚡ Electricity Bill Management System
 
-A Spring Boot REST API backend project for managing electricity bills.
+A backend REST API built using Spring Boot for managing electricity billing operations.
 
-## Technologies Used
+The application enables customer management, bill generation, payment processing, and outstanding bill tracking while following a layered architecture (Controller → Service → Repository) with Spring Data JPA.
+
+## 🏗️ Architecture
+
+```
+            Client / Postman
+                    │
+             REST API Controller
+                    │
+             Service Layer
+                    │
+           Spring Data JPA
+                    │
+              H2 Database
+```
+
+## Tech Stack
+
 - Java 21
 - Spring Boot 3.2
 - Spring Data JPA
-- H2 In-Memory Database
 - Maven
-
+- H2 Database
+- REST APIs
+- 
 ## Features
 - Customer Management (Add, View, Update, Delete)
 - Bill Generation (Units × Rate per Unit)
 - Payment Processing (Full & Partial payments)
 - Outstanding dues tracking
 - Global Exception Handling
-
+  
+electricity-bill-system/
+│
+├── controller/
+├── service/
+├── repository/
+├── entity/
+├── dto/
+├── exception/
+├── config/
+└── ElectricityBillSystemApplication.java
 ## API Endpoints
 
 ### Customer APIs
@@ -43,3 +71,11 @@ A Spring Boot REST API backend project for managing electricity bills.
 3. Run ElectricityBillSystemApplication.java
 4. Access H2 Console at http://localhost:8080/h2-console
 5. Test APIs using Postman
+
+## Future Improvements
+
+- JWT Authentication
+- Role-based Access Control
+- MySQL/PostgreSQL support
+- Docker Deployment
+- Swagger Documentation
