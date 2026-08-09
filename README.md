@@ -4,19 +4,8 @@ A backend REST API built using Spring Boot for managing electricity billing oper
 
 The application enables customer management, bill generation, payment processing, and outstanding bill tracking while following a layered architecture (Controller → Service → Repository) with Spring Data JPA.
 
-##  Architecture
-
-```
-            Client / Postman
-                    │
-             REST API Controller
-                    │
-             Service Layer
-                    │
-           Spring Data JPA
-                    │
-              H2 Database
-```
+## Architecture
+![Architecture Diagram](docs/architecture-diagram.svg)
 
 ## Tech Stack
 
