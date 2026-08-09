@@ -6,7 +6,78 @@ The application enables customer management, bill generation, payment processing
 
 ## Architecture
 ![Architecture Diagram](docs/architecture-diagram.svg)
+## Entity Relationship Diagram
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ BILL : generates
+    BILL ||--o{ PAYMENT : receives
+    CUSTOMER {
+        long id PK
+        string name
+        string address
+        string meterNumber
+    }
+    BILL {
+        long id PK
+        long customer_id FK
+        double units
+        double ratePerUnit
+        double totalAmount
+        double outstandingAmount
+        date billDate
+    }
+    PAYMENT {
+        long id PK
+        long bill_id FK
+        double amountPaid
+        string paymentType
+        date paymentDate
+    }
+```
 
+## Bill Generation Flow
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant Ctrl as BillController
+    participant Svc as BillService
+    participant Repo as BillRepository
+    participant DB as H2 Database
+    C->>Ctrl: POST /api/bills/generate
+    Ctrl->>Svc: generateBill(customerId, units)
+    Svc->>Svc: amount = units * ratePerUnit
+    Svc->>Repo: save(bill)
+    Repo->>DB: INSERT bill row
+    DB-->>Repo: saved entity
+    Repo-->>Svc: Bill
+    Svc-->>Ctrl: BillResponseDTO
+    Ctrl-->>C: 201 Created
+```
+
+## Payment Processing Flow
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant Ctrl as PaymentController
+    participant Svc as PaymentService
+    participant BRepo as BillRepository
+    participant PRepo as PaymentRepository
+    C->>Ctrl: POST /api/payments/pay
+    Ctrl->>Svc: processPayment(billId, amount)
+    Svc->>BRepo: findById(billId)
+    BRepo-->>Svc: Bill
+    alt amount == outstanding
+        Svc->>Svc: mark bill as fully paid
+    else amount < outstanding
+        Svc->>Svc: reduce outstandingAmount
+    end
+    Svc->>PRepo: save(payment)
+    Svc->>BRepo: save(updated bill)
+    Svc-->>Ctrl: PaymentResponseDTO
+    Ctrl-->>C: 200 OK
+```
+## Package Structure
+![Package Structure](docs/package-structure-diagram.svg)
 ## Tech Stack
 
 - Java 21
