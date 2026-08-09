@@ -77,7 +77,7 @@ sequenceDiagram
     Ctrl-->>C: 200 OK
 ```
 ## Package Structure
-![Package Structure](docs/package-structure-diagram.svg)
+![Package Structure](docs/package_structure_and_exception_handling.svg)
 ## Tech Stack
 
 - Java 21
